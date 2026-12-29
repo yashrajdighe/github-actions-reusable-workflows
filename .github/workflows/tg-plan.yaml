@@ -1,6 +1,7 @@
+---
 name: Terrgaunt Plan
 
-on:
+'on':
   workflow_call:
     inputs:
       tofu_version:
@@ -87,16 +88,18 @@ jobs:
       - checks
     env:
       GITHUB_TOKEN: ${{ secrets.github_token }}
-      TERRAGRUNT_NON_INTERACTIVE: true # for backward compatibility
+      TERRAGRUNT_NON_INTERACTIVE: true  # for backward compatibility
       TG_NON_INTERACTIVE: true
-      # Define cache location so you can persist it across runs with actions/cache.
+      # Define cache location so you can persist it across runs with
+      # actions/cache.
       TG_PROVIDER_CACHE: 1
       TG_PROVIDER_CACHE_DIR: ${{ github.workspace }}/.terragrunt-provider-cache
     steps:
       - name: "Checkout"
         uses: actions/checkout@v4
 
-      # Default wrapper renames the real binary to tofu-bin and sets TOFU_CLI_PATH (see setup-opentofu).
+      # Default wrapper renames the real binary to tofu-bin and sets
+      # TOFU_CLI_PATH (see setup-opentofu).
       - name: Setup OpenTofu
         uses: opentofu/setup-opentofu@v2
         with:
@@ -129,7 +132,8 @@ jobs:
         env:
           TERRAGRUNT_TFPATH: ${{ env.TOFU_CLI_PATH }}/tofu-bin
         run: |
-          if [ "${{ inputs.disable_terragrunt_init_parallelism_one }}" = "true" ]; then
+          if [ "${{ inputs.disable_terragrunt_init_parallelism_one }}" = \
+            "true" ]; then
             terragrunt run-all init
           else
             terragrunt run-all init --terragrunt-parallelism 1

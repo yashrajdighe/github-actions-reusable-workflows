@@ -1,6 +1,7 @@
+---
 name: Terragrunt Import
 
-on:
+'on':
   workflow_call:
     inputs:
       tofu_version:
